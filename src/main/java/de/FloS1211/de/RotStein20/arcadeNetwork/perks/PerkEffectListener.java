@@ -88,7 +88,6 @@ public class PerkEffectListener implements Listener {
         player.getWorld().dropItemNaturally(player.getLocation(), rest);
       }
     }
-    block.setType(Material.AIR);
   }
   @EventHandler
   public void onEntityDeathTelekinesisPerk(EntityDeathEvent event) {

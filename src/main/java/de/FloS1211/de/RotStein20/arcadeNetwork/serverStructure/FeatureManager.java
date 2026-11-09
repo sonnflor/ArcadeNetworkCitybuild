@@ -40,9 +40,9 @@ public class FeatureManager {
       if (executor != null) command.setExecutor(executor);
       if (tabCompleter != null) command.setTabCompleter(tabCompleter);
     } else {
-      FeatureVisibilityListener.disabledCommands.add(command.getName().toLowerCase(Locale.ROOT));
+      FeatureVisibilityManager.disabledCommands.add(command.getName().toLowerCase(Locale.ROOT));
       for (String alias : command.getAliases()) {
-        FeatureVisibilityListener.disabledCommands.add(
+        FeatureVisibilityManager.disabledCommands.add(
             alias.toLowerCase(Locale.ROOT)
         );
       }

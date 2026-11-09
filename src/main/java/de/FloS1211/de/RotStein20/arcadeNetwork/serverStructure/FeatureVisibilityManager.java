@@ -10,14 +10,13 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
-public final class FeatureVisibilityListener implements Listener {
-
+public final class FeatureVisibilityManager implements Listener {
   public static final Set<String> disabledCommands = new HashSet<>();
 
   private final Set<String> hiddenCommands;
   private final String namespace;
 
-  public FeatureVisibilityListener(ArcadeNetwork plugin) {
+  public FeatureVisibilityManager(ArcadeNetwork plugin) {
     this.namespace =
         (plugin.namespace() + ":").toLowerCase(Locale.ROOT);
 
@@ -57,9 +56,7 @@ public final class FeatureVisibilityListener implements Listener {
     }
 
     event.getCommands().removeIf(command ->
-        hiddenCommands.contains(
-            command.toLowerCase(Locale.ROOT)
-        )
+        hiddenCommands.contains(command.toLowerCase(Locale.ROOT)) || command.startsWith(namespace)
     );
   }
 }

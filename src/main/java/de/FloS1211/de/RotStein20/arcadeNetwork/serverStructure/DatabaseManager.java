@@ -45,6 +45,7 @@ public class DatabaseManager implements Listener {
     config.setMaxLifetime(1800000);
     config.setKeepaliveTime(120000);
     config.setPoolName("ArcadeNetwork-Database");
+    config.setDriverClassName("org.mariadb.jdbc.Driver");
     dataSource = new HikariDataSource(config);
     /*
     if (connection != null && !connection.isClosed()) {

@@ -54,6 +54,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.logging.Level;
+
 public final class ArcadeNetwork extends JavaPlugin {
   //SQL
   public String databasePath = getDataFolder().getAbsolutePath() + "/ArcadeCraftPlugin.db";
@@ -75,17 +77,22 @@ public final class ArcadeNetwork extends JavaPlugin {
       databaseManager.connect();
       databaseManager.createTables();
     } catch (Exception e) {
-      e.printStackTrace();
+      getLogger().log(
+          Level.SEVERE,
+          "Could not initialize database. Disabling plugin.",
+          e
+      );
       getServer().getPluginManager().disablePlugin(this);
+      return;
     }
-    FeatureVisibilityListener.disabledCommands.clear();
+    FeatureVisibilityManager.disabledCommands.clear();
     featureManager = new FeatureManager(getConfig());
     saveResource("messages.yml", true);
     MessageManager.load();
 
     Utils.init();
     registerFeatures();
-    getServer().getPluginManager().registerEvents(new FeatureVisibilityListener(this), this);
+    getServer().getPluginManager().registerEvents(new FeatureVisibilityManager(this), this);
     getServer().getMessenger().registerOutgoingPluginChannel(this, "BungeeCord");
     if (featureManager.getState("proxy")) {
       Bukkit.getMessenger().registerOutgoingPluginChannel(this, "arcadenetwork:tab");
@@ -143,6 +150,7 @@ public final class ArcadeNetwork extends JavaPlugin {
     initClan(featureManager.getState("clan"));
     initMoliMessage(featureManager.getState("molimessage"));
     initInvisibleItemFrame(featureManager.getState("invisible_itemframe"));
+    initXpToBottle(featureManager.getState("xp_to_bottle"));
   }
   private void initCoins(boolean enabled){
     FeatureManager.registerCommand("auszahlen", new AuszahlenExecutor(), new EmptyTabCompleter(), enabled);
@@ -334,6 +342,11 @@ public final class ArcadeNetwork extends JavaPlugin {
     if (enabled) {
       Bukkit.getPluginManager().registerEvents(new InvisibleItemframeManager(), this);
       InvisibleItemframeManager.registerRecipe();
+    }
+  }
+  private void initXpToBottle(boolean enabled) {
+    if (enabled) {
+      Bukkit.getPluginManager().registerEvents(new XpToBottleListener(), this);
     }
   }
 }

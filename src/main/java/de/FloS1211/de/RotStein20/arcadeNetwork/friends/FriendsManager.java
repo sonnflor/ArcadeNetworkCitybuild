@@ -88,8 +88,8 @@ public class FriendsManager {
     String uuid = player.getUniqueId().toString();
     SQLTable friends = getFriends(uuid);
     Gui gui = new Gui(54, LanguageManager.get(player, "friends.gui.friends.title"));
-    gui.setElementInBottomBar(GuiButton.getPrevPageButton(new FriendsGuiButtonExecutor()),0);
-    gui.setElementInBottomBar(GuiButton.getNextPageButton(new FriendsGuiButtonExecutor()),8);
+    gui.setElementInBottomBar(GuiButton.getPrevPageButton(new FriendsGuiButtonExecutor(), player.locale()),0);
+    gui.setElementInBottomBar(GuiButton.getNextPageButton(new FriendsGuiButtonExecutor(), player.locale()),8);
     gui.setElementInBottomBar(new GuiButton("invite_button",Material.NETHER_STAR,new FriendsGuiButtonExecutor(),GuiButtonType.CUSTOM).title(LanguageManager.get(player, "friends.gui.friends.button-invite")),4);
     gui.setElementInBottomBar(new GuiButton("delete_button",Material.BARRIER,new FriendsGuiButtonExecutor(),GuiButtonType.CUSTOM).title(LanguageManager.get(player, "friends.gui.friends.button-delete")),3);
     gui.setElementInBottomBar(new GuiDisplay("friend_count_display",Material.PLAYER_HEAD).title(LanguageManager.get(player, "friends.gui.friends.display-amount", "amount", friends.size()+"")).amount(Math.max(friends.size(),1)),5);
@@ -107,7 +107,7 @@ public class FriendsManager {
       int days = todayUnixDays-unixDays;
       List<Component> lore = List.of(
         LanguageManager.get(player, "friends.gui.friends.display-friend-" + (friend.isOnline() ? "online" : "offline")),
-        LanguageManager.get(player, "display-friend-timespan", "days", days+"", "date", date)
+        LanguageManager.get(player, "friends.gui.friends.display-friend-timespan", "days", days+"", "date", date)
       );
       GuiDisplay display = new GuiDisplay("friendDisplay"+friendUuid,Material.PLAYER_HEAD)
         .playerHead(friendUuid)

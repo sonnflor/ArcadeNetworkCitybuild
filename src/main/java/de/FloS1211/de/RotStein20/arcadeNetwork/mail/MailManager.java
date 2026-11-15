@@ -96,8 +96,8 @@ public class MailManager {
     Gui gui = new Gui(54, guiTitle);
     gui.setElementInBottomBar(new GuiButton("sendMailButton", Material.NETHER_STAR, new MailButtonExecutor(), GuiButtonType.CUSTOM)
         .title(LanguageManager.get(player, "mail.gui.post-office-box.button-new_mail")),4);
-    gui.setElementInBottomBar(GuiButton.getPrevPageButton(new MailButtonExecutor()),0);
-    gui.setElementInBottomBar(GuiButton.getNextPageButton(new MailButtonExecutor()),8);
+    gui.setElementInBottomBar(GuiButton.getPrevPageButton(new MailButtonExecutor(), player.locale()),0);
+    gui.setElementInBottomBar(GuiButton.getNextPageButton(new MailButtonExecutor(), player.locale()),8);
     gui.setElementInBottomBar(postOfficeBox.equals("inbox") ?
         new GuiButton("outbox",Material.CHEST,new MailButtonExecutor(),GuiButtonType.CUSTOM).title(LanguageManager.get(player, "title-outbox")) :
         new GuiButton("inbox", Material.CHEST,new MailButtonExecutor(),GuiButtonType.CUSTOM).title(LanguageManager.get(player, "title-inbox")),3);

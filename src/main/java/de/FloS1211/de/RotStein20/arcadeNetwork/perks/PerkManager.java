@@ -83,8 +83,8 @@ public class PerkManager {
   public static void openPerkMenu(Player player) {
     Gui gui = new Gui(27, LanguageManager.get(player, "perk.gui.perks.title"));
     Map<String, Integer> perkStates = getPerkStates(player);
-    gui.setElementInBottomBar(GuiButton.getPrevPageButton(new PerkGuiButtonExecutor()),0);
-    gui.setElementInBottomBar(GuiButton.getNextPageButton(new PerkGuiButtonExecutor()),8);
+    gui.setElementInBottomBar(GuiButton.getPrevPageButton(new PerkGuiButtonExecutor(), player.locale()),0);
+    gui.setElementInBottomBar(GuiButton.getNextPageButton(new PerkGuiButtonExecutor(), player.locale()),8);
     int i = 0;
     for (Perk perk : perks.sequencedValues()) {
       int state = perkStates.getOrDefault(perk.perkId(), 0);

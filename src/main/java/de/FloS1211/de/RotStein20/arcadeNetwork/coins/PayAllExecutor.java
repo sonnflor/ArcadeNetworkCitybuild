@@ -47,7 +47,6 @@ public class PayAllExecutor implements CommandExecutor {
       CoinsManager.addCoins(targetPlayer.getUniqueId().toString(),amountPerPlayer);
       SidebarManager.setSidebar(targetPlayer);
       LanguageManager.send(targetPlayer, "coins.chat.payall-succeed", "amount", amountPerPlayer+"", "player", commandSender.getName());
-      //targetPlayer.sendMessage(Component.text("[").color(NamedTextColor.WHITE).append(Component.text("Pay").color(NamedTextColor.GREEN).append(Component.text("] ").color(NamedTextColor.WHITE).append(Component.text(commandSender.getName() + " hat allen " + amountPerPlayer + " Coins gegeben ").color(NamedTextColor.GRAY).append(Component.text("[thx zurück senden]").color(NamedTextColor.GREEN).clickEvent(ClickEvent.callback(audience -> {((Player)audience).chat("thx " + commandSender.getName());})).hoverEvent(HoverEvent.showText(text("Einfach klicken", NamedTextColor.GRAY))))))));
     }
     LanguageManager.send(commandSender, "coins.chat.pay-succeed");
 

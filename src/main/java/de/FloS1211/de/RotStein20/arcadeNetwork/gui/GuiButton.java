@@ -1,5 +1,6 @@
 package de.FloS1211.de.RotStein20.arcadeNetwork.gui;
 
+import de.FloS1211.de.RotStein20.arcadeNetwork.serverStructure.LanguageManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
@@ -7,6 +8,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class GuiButton extends GuiElement<GuiButton> {
@@ -65,11 +67,22 @@ public class GuiButton extends GuiElement<GuiButton> {
     return type;
   }
 
-  public static GuiButton getNextPageButton(GuiButtonExecutor executor) {
-    return new GuiButton("next_page_button", Material.PAPER, executor, GuiButtonType.NEXT_PAGE).sound(GuiSound.PAGE_FLIP).title(Component.text("Nächste Seite").color(NamedTextColor.GRAY));
+  public static GuiButton getNextPageButton(GuiButtonExecutor executor, Locale locale) {
+    return new GuiButton(
+        "next_page_button",
+        Material.PAPER,
+        executor,
+        GuiButtonType.NEXT_PAGE)
+        .sound(GuiSound.PAGE_FLIP)
+        .title(LanguageManager.get(locale, "general.gui.next-page"));
   }
 
-  public static GuiButton getPrevPageButton(GuiButtonExecutor executor) {
-    return new GuiButton("prev_page_button", Material.PAPER, executor, GuiButtonType.PREV_PAGE).sound(GuiSound.PAGE_FLIP).title(Component.text("Vorherige Seite").color(NamedTextColor.GRAY));
+  public static GuiButton getPrevPageButton(GuiButtonExecutor executor, Locale locale) {
+    return new GuiButton(
+        "prev_page_button",
+        Material.PAPER, executor,
+        GuiButtonType.PREV_PAGE)
+        .sound(GuiSound.PAGE_FLIP)
+        .title(LanguageManager.get(locale, "general.gui.last-page"));
   }
 }

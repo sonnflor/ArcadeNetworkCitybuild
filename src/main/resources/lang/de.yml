@@ -8,6 +8,8 @@ general:
       title: "Bestätigung"
       accept: "<green>Akzeptieren"
       reject: "<red>Abbrechen"
+    next-page: "<gray>Nächste Seite"
+    last-page: "<gray>Vorherige Seite"
 
 coins:
   chat:

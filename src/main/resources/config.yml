@@ -76,3 +76,5 @@ features:
     active: true
   xp_to_bottle:
     active: true
+  player_head_drop:
+    active: true

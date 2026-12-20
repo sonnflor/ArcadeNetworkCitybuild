@@ -42,7 +42,7 @@ public class ChatMessageManager implements Listener {
     Player player = event.getPlayer();
     Component message = event.message().color(NamedTextColor.GRAY);
     //getPrefix
-    Component prefix = player.displayName().append(Component.text(" >> ",NamedTextColor.GRAY));
+    Component prefix = player.displayName().append(Component.text(" >> ",NamedTextColor.GRAY)).clickEvent(ClickEvent.suggestCommand("/msg "+player.getName() + " "));
     //implement Colors
     if (player.hasPermission("arcadecraft.rank.experte")) {
       if (message instanceof TextComponent text) {

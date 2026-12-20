@@ -151,6 +151,7 @@ public final class ArcadeNetwork extends JavaPlugin {
     initMoliMessage(featureManager.getState("molimessage"));
     initInvisibleItemFrame(featureManager.getState("invisible_itemframe"));
     initXpToBottle(featureManager.getState("xp_to_bottle"));
+    initPlayerHeadDrop(featureManager.getState("player_head_drop"));
   }
   private void initCoins(boolean enabled){
     FeatureManager.registerCommand("auszahlen", new AuszahlenExecutor(), new EmptyTabCompleter(), enabled);
@@ -347,6 +348,11 @@ public final class ArcadeNetwork extends JavaPlugin {
   private void initXpToBottle(boolean enabled) {
     if (enabled) {
       Bukkit.getPluginManager().registerEvents(new XpToBottleListener(), this);
+    }
+  }
+  private void initPlayerHeadDrop(boolean enabled) {
+    if (enabled) {
+      Bukkit.getPluginManager().registerEvents(new PlayerHeadListener(), this);
     }
   }
 }

@@ -51,7 +51,6 @@ public class SidebarManager implements Listener {
 
     String world = ProxyManager.getServerName();
     List<String> elements = new ArrayList<>();
-    elements.add("§8Konfiguriere die Sidebar mit /configsidebar");
     elements.add(getDate());
     elements.add(getTime());
     elements.add("§0");

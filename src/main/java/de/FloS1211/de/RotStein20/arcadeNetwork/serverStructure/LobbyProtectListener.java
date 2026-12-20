@@ -106,7 +106,7 @@ public class LobbyProtectListener implements Listener {
     if (!ProxyManager.getServerName().equalsIgnoreCase("lobby")) return;
     Bukkit.getScheduler().runTaskTimer(ArcadeNetwork.getInstance(), () -> {
       for (Player player : Bukkit.getOnlinePlayers()) {
-        if (player.getLocation().getY() < 0) {
+        if (player.getLocation().getY() < -170) {
           Vector direction = player.getLocation().getDirection().normalize();
 
           Vector boost = direction.multiply(2.0);

@@ -68,7 +68,7 @@ public class SidebarManager implements Listener {
     ScoreboardManager manager = Bukkit.getScoreboardManager();
     Scoreboard board = manager.getNewScoreboard();
 
-    Objective objective = board.registerNewObjective("sidebar", "dummy", Component.text("§3§lArcadeNetwork"));
+    Objective objective = board.registerNewObjective("sidebar", "dummy", Component.text("§3§l§nArcadeNetwork"));
     objective.setDisplaySlot(DisplaySlot.SIDEBAR);
     objective.numberFormat(NumberFormat.blank());
 
@@ -80,7 +80,7 @@ public class SidebarManager implements Listener {
     elements.addAll(getSidebarElements(player).reversed());
     elements.add(getName(player));
     elements.add("§1");
-    elements.add("§f§l§n"+world);
+    elements.add("§f§l"+world);
 
     int i = 0;
     for (String el : elements) {

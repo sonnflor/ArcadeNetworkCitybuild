@@ -1,0 +1,7 @@
+Hier ist der Inhalt von .vscode/settings.json:
+
+{
+    "java.compile.nullAnalysis.mode": "disabled"
+}
+
+Dies ist eine kurze Nachricht für dich. Die Datei wurde mit dem IntelliJ-MCP gelesen und die Einstellungen sind wie oben angegeben.

@@ -118,6 +118,10 @@ commands:
     description: "An Moli: Nichts interresanntes..."
     usage: /molimessage <message>
     permission: ac.admin
+  update:
+    description: "Updates the lobby server"
+    usage: /update
+    permission: ac.developer
 
 permissions:
   ac.crafter:

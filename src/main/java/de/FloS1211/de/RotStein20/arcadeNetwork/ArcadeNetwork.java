@@ -34,6 +34,7 @@ import de.FloS1211.de.RotStein20.arcadeNetwork.rank.SetRankExecutor;
 import de.FloS1211.de.RotStein20.arcadeNetwork.rank.SetRankTabCompleter;
 import de.FloS1211.de.RotStein20.arcadeNetwork.remoteConsole.CommandPoller;
 import de.FloS1211.de.RotStein20.arcadeNetwork.remoteConsole.FastPollingExecutor;
+import de.FloS1211.de.RotStein20.arcadeNetwork.remoteConsole.RemoteUpdateExecutor;
 import de.FloS1211.de.RotStein20.arcadeNetwork.serverStructure.*;
 import de.FloS1211.de.RotStein20.arcadeNetwork.shop.*;
 import de.FloS1211.de.RotStein20.arcadeNetwork.sidebar.ConfigSidebarExecutor;
@@ -302,7 +303,16 @@ public final class ArcadeNetwork extends JavaPlugin {
   }
 
   private void initRemoteCommands(boolean enabled) {
+    try {
+      saveResource("moli/update.ps1", true);
+      saveResource("moli/update.log", false);
+    } catch (Exception e) {
+      getLogger().severe("Konnte update.ps1 nicht bereitstellen!");
+      e.printStackTrace();
+      return;
+    }
     FeatureManager.registerCommand("fastpoll", new FastPollingExecutor(), new EmptyTabCompleter(), enabled);
+    FeatureManager.registerCommand("update", new RemoteUpdateExecutor(), new EmptyTabCompleter(), enabled);
     if (enabled) {
       CommandPoller.start();
     }

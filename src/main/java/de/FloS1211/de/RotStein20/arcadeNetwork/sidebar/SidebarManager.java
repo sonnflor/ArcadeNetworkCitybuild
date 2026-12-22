@@ -1,5 +1,6 @@
 package de.FloS1211.de.RotStein20.arcadeNetwork.sidebar;
 
+import com.comphenix.protocol.wrappers.EnumWrappers;
 import de.FloS1211.de.RotStein20.arcadeNetwork.ArcadeNetwork;
 import de.FloS1211.de.RotStein20.arcadeNetwork.Utils;
 import de.FloS1211.de.RotStein20.arcadeNetwork.clan.ClanManager;
@@ -142,12 +143,14 @@ public class SidebarManager implements Listener {
     FeatureManager featureManager = ArcadeNetwork.getInstance().featureManager;
     String result = LegacyComponentSerializer.legacySection().serialize(LanguageManager.get(player, "sidebar.gui.sidebar.pre-rank"))+"§r§f";
     if (featureManager.getState("rank")) {
-      String rank = RankManager.getRank(player.getUniqueId().toString());
-      String extraRank = RankManager.getExtraRank(player.getUniqueId().toString());
-      result +=
-          LegacyComponentSerializer.legacySection().serialize(RankManager.getRankPrefix(rank))
-              + "§f, "
-              + LegacyComponentSerializer.legacySection().serialize(RankManager.getRankSuffix(extraRank));
+      String rank = LegacyComponentSerializer.legacySection().serialize(RankManager.getRankPrefix(RankManager.getRank(player.getUniqueId().toString())));
+      String extraRank = LegacyComponentSerializer.legacySection().serialize(RankManager.getRankSuffix(RankManager.getExtraRank(player.getUniqueId().toString())));
+      if (!rank.isEmpty() && !extraRank.isEmpty()) {
+        result += rank + "§f, " + extraRank;
+      } else {
+        result +=rank + extraRank;
+      }
+
     } else {
       result += "Nicht aktiviert";
     }

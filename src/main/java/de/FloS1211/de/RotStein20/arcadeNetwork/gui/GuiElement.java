@@ -69,7 +69,7 @@ public abstract class GuiElement<T extends GuiElement<T>> {
   public ItemStack buildItem() {
     ItemStack item;
     if (headUuid != null && icon == Material.PLAYER_HEAD) {
-      item = Utils.getHeadFromOfflinePlayer(Bukkit.getOfflinePlayer(UUID.fromString(headUuid)));
+      item = Utils.getPlayerHead(headUuid);
     } else {
       item = ItemStack.of(icon,amount);
     }

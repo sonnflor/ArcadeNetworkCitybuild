@@ -72,8 +72,8 @@ commands:
   invsee:
     usage: /invsee <player>
     description: "Opens another player's inventory"
-  configsidebar:
-    usage: /configsidebar <feature> <mode>
+  sidebar:
+    usage: /sidebar [enable|disable|config <feature> <mode>]
     description: "Enables / disables features from the sidebar"
   müll:
     usage: /müll

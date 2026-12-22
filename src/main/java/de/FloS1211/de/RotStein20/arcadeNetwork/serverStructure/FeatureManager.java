@@ -29,6 +29,10 @@ public class FeatureManager {
     return features.getConfigurationSection(feature).getBoolean(setting);
   }
 
+  public List<String> getSettingStringList(String feature, String setting) {
+    return features.getConfigurationSection(feature).getStringList(setting);
+  }
+
   public FeatureManager(FileConfiguration config) {
     features = config.getConfigurationSection("features");
   }

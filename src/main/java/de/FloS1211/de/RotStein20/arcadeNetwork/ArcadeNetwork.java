@@ -255,7 +255,7 @@ public final class ArcadeNetwork extends JavaPlugin {
     FeatureManager.registerCommand("sign", new SignExecutor(), new EmptyTabCompleter(), enabled);
   }
   private void initSidebar(boolean enabled){
-    FeatureManager.registerCommand("configsidebar", new ConfigSidebarExecutor(), new ConfigSidebarTabCompleter(), enabled);
+    FeatureManager.registerCommand("sidebar", new ConfigSidebarExecutor(), new ConfigSidebarTabCompleter(), enabled);
     if (enabled) {
       Bukkit.getPluginManager().registerEvents(new SidebarManager(), this);
       Bukkit.getPluginManager().registerEvents(new ChatMessageManager(), this);

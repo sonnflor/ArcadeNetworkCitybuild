@@ -35,7 +35,7 @@ public class FriendsExecutor implements CommandExecutor {
                     }
                     FriendsManager.deleteFriend(player, target, true);
                 }
-                case "open" -> FriendsManager.openGui(player);
+                case "show" -> FriendsManager.openGui(player);
                 default -> {return false;}
             }
         }

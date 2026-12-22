@@ -89,7 +89,7 @@ public class PerkManager {
     for (Perk perk : perks.sequencedValues()) {
       int state = perkStates.getOrDefault(perk.perkId(), 0);
       gui.setElement(new GuiDisplay("perk_" + perk.perkId(), perk.displayedItem())
-          .title(Component.text(perk.name(player)))
+          .title(Component.text(perk.name(player)).color(NamedTextColor.WHITE))
           .lore(List.of(Component.text(perk.description(player)))),(int) Math.floor(i / 4f),(i%4)*2+1);
       GuiElement<?> stateDisplay;
       if (state == 0) {

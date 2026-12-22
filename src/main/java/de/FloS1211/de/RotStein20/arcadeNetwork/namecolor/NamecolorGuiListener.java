@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -21,7 +22,9 @@ import java.util.Objects;
 public class NamecolorGuiListener implements Listener {
   @EventHandler
   public void onInventoryClick(InventoryClickEvent event) {
-    if (!(event.getView().getTopInventory().getHolder() instanceof CustomGuiHolder)||!event.getView().title().equals(Component.text("Namensfarben"))) return;
+    InventoryHolder holder = event.getView().getTopInventory().getHolder();
+    if (!(holder instanceof CustomGuiHolder guiHolder)) return;
+    if (!guiHolder.guiName.equals("namecolor")) return;
     event.setCancelled(true);
     if (event.getClickedInventory() == null || !event.getClickedInventory().equals(event.getView().getTopInventory())) return;
     Player player = (Player) event.getWhoClicked();

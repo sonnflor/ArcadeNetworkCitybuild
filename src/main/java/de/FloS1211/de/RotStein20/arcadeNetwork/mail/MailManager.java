@@ -50,14 +50,14 @@ public class MailManager {
                   String targetName = view.getText("input_target");
                   if (caption == null || caption.isBlank() || message == null || message.isBlank() || targetName == null || targetName.isBlank()) {
                     if (audience instanceof Player player) {
-                      LanguageManager.send(player, "mail.wrong-inputs");
+                      LanguageManager.send(player, "mail.chat.wrong-inputs");
                     }
                     return;
                   }
                   OfflinePlayer target = Bukkit.getOfflinePlayer(targetName);
                   if (!target.hasPlayedBefore() && !target.isOnline()) {
                     if (audience instanceof Player player) {
-                      LanguageManager.send(player,"general.invalid-player");
+                      LanguageManager.send(player,"general.chat.invalid-player");
                     }
                     return;
                   }
@@ -66,9 +66,9 @@ public class MailManager {
                   int days = (int) TimeUnit.MILLISECONDS.toDays(millis);
                   DatabaseManager.executeSQL("INSERT INTO mail (uuidSender, uuidTarget, unixDay, message, caption) VALUES (?,?,?,?,?)", List.of(sender.getUniqueId().toString(), target.getUniqueId().toString(),days, message, caption));
                   if (audience instanceof Player player) {
-                    LanguageManager.send(sender, "mail-sent", "target", target.getName(), "caption", caption);
+                    LanguageManager.send(sender, "mail.chat.sent", "target", target.getName(), "caption", caption);
                     if (target.isOnline()) {
-                      LanguageManager.send(target.getPlayer(), "mail-received", "sender", sender.getName(), "caption", caption);
+                      LanguageManager.send(target.getPlayer(), "mail.chat.received", "sender", sender.getName(), "caption", caption);
                     }
                     Bukkit.getScheduler().runTaskLater(ArcadeNetwork.getInstance(), () -> {
                       openMail(player, "outbox",false);
@@ -99,8 +99,8 @@ public class MailManager {
     gui.setElementInBottomBar(GuiButton.getPrevPageButton(new MailButtonExecutor(), player.locale()),0);
     gui.setElementInBottomBar(GuiButton.getNextPageButton(new MailButtonExecutor(), player.locale()),8);
     gui.setElementInBottomBar(postOfficeBox.equals("inbox") ?
-        new GuiButton("outbox",Material.CHEST,new MailButtonExecutor(),GuiButtonType.CUSTOM).title(LanguageManager.get(player, "title-outbox")) :
-        new GuiButton("inbox", Material.CHEST,new MailButtonExecutor(),GuiButtonType.CUSTOM).title(LanguageManager.get(player, "title-inbox")),3);
+        new GuiButton("outbox",Material.CHEST,new MailButtonExecutor(),GuiButtonType.CUSTOM).title(LanguageManager.get(player, "mail.gui.post-office-box.title-outbox")) :
+        new GuiButton("inbox", Material.CHEST,new MailButtonExecutor(),GuiButtonType.CUSTOM).title(LanguageManager.get(player, "mail.gui.post-office-box.title-inbox")),3);
     gui.setElementInBottomBar(new GuiButton("onlyFavorites",onlyFavorites ? Material.ENCHANTED_BOOK : Material.BOOK, new MailButtonExecutor(), GuiButtonType.CUSTOM)
         .title(LanguageManager.get(player, "mail.gui.post-office-box." + (onlyFavorites ? "button-favorites-only" : "button-favorites-all")))
         .customData(Map.of("onlyFavorites", String.valueOf(!onlyFavorites))),5);
@@ -161,9 +161,9 @@ public class MailManager {
     if (role.equals("sender") || role.equals("both")) {
       DatabaseManager.executeSQL("UPDATE mail SET deletedBySender = ? WHERE id = ?", List.of(true, id));
     }
-    OfflinePlayer player = Bukkit.getOfflinePlayer(UUID.fromString(DatabaseManager.getTable("mail","id = ?", List.of(id)).getStringValue("uuidTarget",0)));
+    OfflinePlayer player = Bukkit.getOfflinePlayer(UUID.fromString(DatabaseManager.getTable("mail","id = ?", List.of(id)).getStringValue(role.equals("sender") ? "uuidSender" : "uuidTarget",0)));
     if (player.isOnline()) {
-      LanguageManager.send(player.getPlayer(), "mail-deleted", "caption", DatabaseManager.getTable("mail","id = ?", List.of(id)).getStringValue("caption",0));
+      LanguageManager.send(player.getPlayer(), "mail.chat.deleted", "caption", DatabaseManager.getTable("mail","id = ?", List.of(id)).getStringValue("caption",0));
     }
   }
 

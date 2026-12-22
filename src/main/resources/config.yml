@@ -20,6 +20,15 @@ features:
     active: true
   sidebar:
     active: true
+    features:
+      - "rank"
+      - "coins"
+      - "deaths"
+      - "height"
+      - "kills"
+      - "ping"
+      - "pos"
+      - "velocity"
   anti_xashinn:
     active: true
   spawn:

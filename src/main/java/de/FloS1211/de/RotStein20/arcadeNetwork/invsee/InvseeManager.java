@@ -2,7 +2,6 @@ package de.FloS1211.de.RotStein20.arcadeNetwork.invsee;
 
 import de.FloS1211.de.RotStein20.arcadeNetwork.serverStructure.LanguageManager;
 import de.FloS1211.de.RotStein20.arcadeNetwork.utils.CustomGuiHolder;
-import de.FloS1211.de.RotStein20.arcadeNetwork.utils.CustomGuiHolderCanMoveItem;
 import de.tr7zw.nbtapi.*;
 import de.tr7zw.nbtapi.iface.ReadWriteNBT;
 import de.tr7zw.nbtapi.iface.ReadWriteNBTCompoundList;
@@ -24,9 +23,9 @@ import java.util.UUID;
 public class InvseeManager implements Listener {
   @EventHandler
   public void onClose(InventoryCloseEvent event) {
-    if (event.getView().getTopInventory().getHolder() instanceof CustomGuiHolderCanMoveItem) {
+    if (event.getView().getTopInventory().getHolder() instanceof InvseeHolder holder) {
       if (event.getPlayer().hasPermission("ac.admin")) {
-        OfflinePlayer target = Bukkit.getOfflinePlayer(PlainTextComponentSerializer.plainText().serialize(event.getView().title()).substring(13));
+        OfflinePlayer target = holder.player;
         if (target.isOnline()) {
           setOnlineInv(target.getPlayer(), event.getView().getTopInventory());
         } else {
@@ -41,7 +40,8 @@ public class InvseeManager implements Listener {
     if (!file.exists()) return null;
     try {
       ReadWriteNBT nbt = NBT.readFile(file);
-      Inventory inv = Bukkit.createInventory(shouldReplace ? new CustomGuiHolderCanMoveItem() : new CustomGuiHolder(), 54, LanguageManager.get(viewer, "invsee.gui.title", "player", Bukkit.getOfflinePlayer(uuid).getName()));
+      String name = Bukkit.getOfflinePlayer(uuid).getName();
+      Inventory inv = Bukkit.createInventory(shouldReplace ? new InvseeHolder(Bukkit.getOfflinePlayer(uuid)) : new CustomGuiHolder(), 54, LanguageManager.get(viewer, "invsee.gui.title", "player", name));
       ReadWriteNBTCompoundList list = nbt.getCompoundList("Inventory");
       for (ReadWriteNBT tag : list) {
         int slot = tag.getInteger("Slot");
@@ -55,13 +55,13 @@ public class InvseeManager implements Listener {
       }
       return inv;
     } catch (IOException e) {
-      return Bukkit.createInventory(new CustomGuiHolder(), 54, LanguageManager.get(viewer, "invsee.gui.title", "player", Bukkit.getOfflinePlayer(uuid).getName()));
+      return Bukkit.createInventory(new CustomGuiHolder(), 54, LanguageManager.get(viewer, "invsee.gui.invsee.title", "player", Bukkit.getOfflinePlayer(uuid).getName()));
     }
   }
 
 
   public static Inventory getOnlineInv(Player player, boolean shouldReplace, Player viewer) {
-    Inventory inv = Bukkit.createInventory(shouldReplace ? new CustomGuiHolderCanMoveItem() : new CustomGuiHolder(), 54, LanguageManager.get(viewer, "invsee.gui.title", "player",Bukkit.getPlayer(player.getUniqueId()).getName()));
+    Inventory inv = Bukkit.createInventory(shouldReplace ? new InvseeHolder(player) : new CustomGuiHolder(), 54, LanguageManager.get(viewer, "invsee.gui.invsee.title", "player",player.getName()));
     PlayerInventory playerInv = player.getInventory();
 
     for (int i = 9; i < 36; i++) {

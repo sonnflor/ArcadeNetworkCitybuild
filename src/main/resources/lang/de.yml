@@ -123,7 +123,7 @@ friends:
       button-delete: "<red>Freund löschen"
       display-amount: "<yellow>Anzahl Freunde: <amount>"
       display-friend-online: "<green>Online"
-      display-friend-offline: "<green>Offline"
+      display-friend-offline: "<red>Offline <gray>(Zuletzt gesehen: <lastseen>)"
       display-friend-timespan: "Befreundet seit <days> Tagen (<date>)"
       button-invitation: "Einladung: <player>"
       button-invitation-accept: "Klicke, um die Einladung anzunehmen"
@@ -227,8 +227,8 @@ perk:
 namecolor:
   chat:
     deactivate: "<white>[<green>Namensfarben<white>]<gray> Du hast deine Namensfarbe deaktiviert"
-    activate-pre: "<white>[<green>Namensfarben<white>]<gray> Du hast die Namensfarbe"
-    activate-aft: "<gray>aktiviert"
+    activate-pre: "<white>[<green>Namensfarben<white>]<gray> Du hast die Namensfarbe "
+    activate-aft: "<gray> aktiviert"
     unlock: "<white>[<green>Namensfarben<white>]<gray> Du hast die Namensfarbe <color> freigeschaltet. Aktiviere sie mit <green><hover:show_text:'<gray>Klicke um die zu aktivieren'><click:suggest_command:'/namensfarben'>/namensfarben</click></hover></green>"
   gui:
     namecolor:
@@ -247,9 +247,23 @@ namecolor:
       accept-lore: "Akzeptiere, um den Namensfarben-Gutschein einzulösen"
 
 sidebar:
+  chat:
+    invalid-feature: "<white>[<green>Sidebar<white>]<gray> Bitte gib ein gültiges Feature an"
+    invalid-mode: "<white>[<green>Sidebar<white>]<gray> Bitte gib 'on' oder 'off' an"
   gui:
     sidebar:
-      config: "<dark_gray>Konfiguriere die Sidebar mit <green><hover:show_text:'<gray>Klicke, um die Sidebar zu konfigurieren'><click:suggest_command:'/configsidebar '>/configsidebar</click></hover></green>"
+      pre-profile: "<dark_gray>\uD83D\uDC64 <gray><bold>Name: <reset><white>"
+      pre-rank : "<yellow>\u2B50 <gray><bold>Rang: <reset><white>"
+      pre-coins : "<gold>⛀ <gray><bold>Coins: <reset><white>"
+      pre-kills : "<aqua>\uD83D\uDDE1 <gray><bold>Kills: <reset><white>"
+      pre-deaths : "<red>\uD83D\uDC80 <gray><bold>Tode: <reset><white>"
+      pre-height : "<green>⬇ <gray><bold>Höhe: <reset><white>"
+      pre-pos : "<white>🧭 <gray><bold>Ort: <reset><white>"
+      pre-velocity : "<dark_blue>🚀 <gray><bold>Speed: <reset><white>"
+      pre-ping : "<green>📶 <gray><bold>Ping: <reset><white>"
+      pre-date : "<dark_aqua>📅 <gray><bold>Datum: <reset><white>"
+      pre-time : "<white>⌚ <gray><bold>Zeit: <reset><white>"
+
 
 shop:
   chat:

@@ -12,6 +12,15 @@ public class CustomGuiHolder implements InventoryHolder, Listener {
   public Inventory getInventory() {
     return null;
   }
+  public String guiName = "untitled";
+
+  public CustomGuiHolder() {
+
+  }
+
+  public CustomGuiHolder(String guiName) {
+    this.guiName = guiName;
+  }
 
   @EventHandler
   public void onInvClick(InventoryClickEvent event) {

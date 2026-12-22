@@ -8,6 +8,8 @@ general:
       title: "Confirmation"
       accept: "<green>Accept"
       reject: "<red>Cancel"
+    next-page: "<gray>Next page"
+    last-page: "<gray>Last page"
 
 coins:
   chat:
@@ -121,7 +123,7 @@ friends:
       button-delete: "<red>Remove Friend"
       display-amount: "<yellow>Number of Friends: <amount>"
       display-friend-online: "<green>Online"
-      display-friend-offline: "<green>Offline"
+      display-friend-offline: "<red>Offline <gray>(last seen: <lastseen>)"
       display-friend-timespan: "Friends for <days> days (<date>)"
       button-invitation: "Invitation: <player>"
       button-invitation-accept: "Click to accept the invitation"
@@ -225,8 +227,8 @@ perk:
 namecolor:
   chat:
     deactivate: "<white>[<green>Name Colors<white>]<gray> You deactivated your name color"
-    activate-pre: "<white>[<green>Name Colors<white>]<gray> You have"
-    activate-aft: "<gray>activated your name color"
+    activate-pre: "<white>[<green>Name Colors<white>]<gray> You have "
+    activate-aft: "<gray> activated your name color"
     unlock: "<white>[<green>Name Colors<white>]<gray> You unlocked the name color <color>. Activate it with <green><hover:show_text:'<gray>Click to activate it'><click:suggest_command:'/namensfarben'>/namensfarben</click></hover></green>"
   gui:
     namecolor:
@@ -245,9 +247,22 @@ namecolor:
       accept-lore: "Accept to redeem the name color voucher"
 
 sidebar:
+  chat:
+    invalid-feature: "<white>[<green>Sidebar<white>]<gray> Please specify a valid feature"
+    invalid-mode: "<white>[<green>Sidebar<white>]<gray> Please specify 'on' or 'off'"
   gui:
     sidebar:
-      config: "<dark_gray>Configure the sidebar with <green><hover:show_text:'<gray>Click to configure the sidebar'><click:suggest_command:'/configsidebar '>/configsidebar</click></hover></green>"
+      pre-profile: "<dark_gray>\uD83D\uDC64 <gray><bold>Name: <reset><white>"
+      pre-rank : "<yellow>\u2B50 <gray><bold>Rank: <reset><white>"
+      pre-coins : "<gold>⛀ <gray><bold>Coins: <reset><white>"
+      pre-kills : "<aqua>\uD83D\uDDE1 <gray><bold>Kills: <reset><white>"
+      pre-deaths : "<red>\uD83D\uDC80 <gray><bold>Deaths: <reset><white>"
+      pre-height : "<green>⬇ <gray><bold>Height: <reset><white>"
+      pre-pos : "<white>🧭 <gray><bold>Location: <reset><white>"
+      pre-velocity : "<dark_blue>🚀 <gray><bold>Speed: <reset><white>"
+      pre-ping : "<green>📶 <gray><bold>Ping: <reset><white>"
+      pre-date : "<dark_aqua>📅 <gray><bold>Date: <reset><white>"
+      pre-time : "<white>⌚ <gray><bold>Time: <reset><white>"
 
 shop:
   chat:

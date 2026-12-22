@@ -1,5 +1,6 @@
 package de.FloS1211.de.RotStein20.arcadeNetwork;
 
+import com.destroystokyo.paper.profile.PlayerProfile;
 import net.kyori.adventure.text.Component;
 import org.bukkit.*;
 import org.bukkit.inventory.ItemStack;
@@ -15,6 +16,7 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import org.bukkit.util.io.BukkitObjectInputStream;
 import org.bukkit.util.io.BukkitObjectOutputStream;
@@ -32,6 +34,7 @@ public class Utils {
   public static NamespacedKey key_shop_trades = new NamespacedKey(ArcadeNetwork.getInstance(),"shop_trades");
   public static NamespacedKey key_shop_interaction = new NamespacedKey(ArcadeNetwork.getInstance(),"shop_interaction");
   public static NamespacedKey key_invisible_itemframe = new NamespacedKey(ArcadeNetwork.getInstance(), "invisible_itemframe");
+  public static NamespacedKey key_sidebar_active = new NamespacedKey(ArcadeNetwork.getInstance(), "sidebar_active");
 
   public static String formatDate(long unixSec, String pattern) {
     ZoneId zone = ZoneId.systemDefault();
@@ -61,14 +64,15 @@ public class Utils {
     emptyGlassPane.setItemMeta(meta);
   }
 
-  public static ItemStack getHeadFromOfflinePlayer(OfflinePlayer player){
-    ItemStack itemStack = new ItemStack(Material.PLAYER_HEAD);
-    SkullMeta itemMeta = (SkullMeta) itemStack.getItemMeta();
-    if (itemMeta != null) {
-      itemMeta.setOwningPlayer(player);
-      itemStack.setItemMeta(itemMeta);
-    }
-    return itemStack;
+  public static ItemStack getPlayerHead(String uuid){
+    ItemStack head = ItemStack.of(Material.PLAYER_HEAD);
+    head.editMeta(SkullMeta.class, meta -> {
+      PlayerProfile profile = Bukkit.createProfile(UUID.fromString(uuid));
+      profile.completeFromCache();
+      meta.setPlayerProfile(profile);
+    });
+    return head;
+
   }
   public static String itemStackArrayToBase64(ItemStack[] items) throws IllegalStateException {
     try {

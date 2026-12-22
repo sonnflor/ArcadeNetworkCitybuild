@@ -14,15 +14,32 @@ public class ConfigSidebarTabCompleter implements TabCompleter {
   public @Nullable List<String> onTabComplete(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String @NotNull [] args) {
     if (args.length == 1) {
       List<String> result = new ArrayList<>();
-      for (String item : SidebarManager.features) {
+      for (String item : List.of("enable", "disable", "config")) {
         if (item.toLowerCase().startsWith(args[0].toLowerCase())) {
           result.add(item);
         }
       }
       return result;
     }
-    if (args.length == 2) {
-      return List.of("on","off");
+
+
+    if (args.length == 2 && args[0].equalsIgnoreCase("config")) {
+      List<String> result = new ArrayList<>();
+      for (String item : SidebarManager.features) {
+        if (item.toLowerCase().startsWith(args[1].toLowerCase())) {
+          result.add(item);
+        }
+      }
+      return result;
+    }
+    if (args.length == 3 && args[0].equalsIgnoreCase("config")) {
+      List<String> result = new ArrayList<>();
+      for (String item : List.of("on", "off")) {
+        if (item.toLowerCase().startsWith(args[2].toLowerCase())) {
+          result.add(item);
+        }
+      }
+      return result;
     }
     return List.of();
   }

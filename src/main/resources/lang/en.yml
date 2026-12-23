@@ -299,10 +299,10 @@ clan:
     create-failed-already_in_clan: "<white>[<green>Clan<white>]<gray> You are already in the clan <clan>. You can leave it with <green><click:suggest_command:'/clan leave'><hover:show_text:'<gray>Click to leave the clan'>/clan leave</hover></click></green>. "
     delete_failed_no-permission: "<white>[<green>Clan<white>]<gray> You are not the owner of this clan. Leave it with <green><click:suggest_command:'/clan leave <clan>'><hover:show_text:'<gray>Click to leave the clan'>/clan leave <clan></hover></click></green>. "
     leave-succeed: "<white>[<green>Clan<white>]<gray> You left the clan <clan>"
-    leave-clan: "<white>[<green>Clan<white>]<gray> Player <player> has left the clan"
+    leave-clan: "<white>[<green>Clan<white>]<gray> Player <player><gray> has left the clan"
     join-succeed: "<white>[<green>Clan<white>]<gray> You joined the clan <clan>"
-    join-clan: "<white>[<green>Clan<white>]<gray> Player <player> has left your clan"
-    invitation-sender: "<white>[<green>Clan<white>]<gray> You invited <player> to your clan <clan>."
+    join-clan: "<white>[<green>Clan<white>]<gray> Player <player><gray> has joined your clan"
+    invitation-sender: "<white>[<green>Clan<white>]<gray> You invited <player><white> to your clan <clan>."
     create-succeed: "<white>[<green>Clan<white>]<gray> You successfully created the clan <clan>. Invite members with <click:suggest_command:'/clan invite '><hover:show_text:'<gray>Click to invite someone'><green>/clan invite <player></green></hover></click>"
     create-failed-name: "<white>[<green>Clan<white>]<gray> The clan name must not be longer than 6 characters"
 
